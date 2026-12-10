@@ -17,6 +17,7 @@ jobs:
     name: Publish ${{ matrix.name }}
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         include:
           - name: backend
@@ -25,11 +26,11 @@ jobs:
             extra_args: ""
           - name: frontend
             context: ./frontend
-            file: Dockerfile
+            file: frontend/Dockerfile
             extra_args: "PYTHON_API_URL=http://auto-ontology:3001"
           - name: mcp
             context: ./mcp
-            file: Dockerfile
+            file: mcp/Dockerfile
             extra_args: ""
     steps:
       - uses: actions/checkout@v4
